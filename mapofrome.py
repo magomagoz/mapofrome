@@ -21,7 +21,7 @@ class PopupDurata3Sec(MacroElement):
                     var layer = e.popup;
                     setTimeout(function() {
                         map.closePopup(layer);
-                    }, 3000);
+                    }, 4000);
                 });
             {% endmacro %}
         """)
