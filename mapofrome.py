@@ -223,9 +223,9 @@ with col_t3:
 with col_raggio:
   raggio_km = st.slider(
       "Raggio di ricerca (km)",
-      min_value=0.3,
+      min_value=0.1,
       max_value=5.0,
-      value=1.5,
+      value=1.0,
       step=0.1,
   )
 
