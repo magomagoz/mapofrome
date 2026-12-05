@@ -60,17 +60,17 @@ def carica_punti_locali(north, south, east, west):
 # --- 4. COSTRUZIONE MAPPA BASE CON GPS ---
 # La mappa ora si avvia leggendo le coordinate memorizzate nella sessione
 m = folium.Map(
-    location=st.session_state["mappa_centro"], 
-    zoom_start=st.session_state["mappa_zoom"], 
-    tiles='CartoDB voyager'
+    location=st.session_state["mappa_centro"],
+    zoom_start=st.session_state["mappa_zoom"],
+    tiles="OpenStreetMap",
 )
 
 # IL NUOVO PULSANTE GPS (LocateControl)
 plugins.LocateControl(
     position="topleft",
-    drawCircle=True, # Disegna un cerchio blu attorno alla tua posizione
-    flyTo=True,      # Animazione fluida verso il punto
-    strings={"title": "Centra sulla mia posizione GPS", "popup": "Ti trovi qui!"}
+    drawCircle=True,  # Disegna un cerchio blu attorno alla tua posizione
+    flyTo=True,  # Animazione fluida verso il punto
+    strings={"title": "Centra sulla mia posizione GPS", "popup": "Ti trovi qui!"},
 ).add_to(m)
 
 # Creiamo il foglio trasparente per i marker
@@ -78,12 +78,36 @@ livello_punti = folium.FeatureGroup(name="Punti NCC")
 
 # Disegniamo i punti SOLO sul foglio trasparente
 for p in st.session_state["punti_salvati"]:
-    if p['tipo'] == 'hotel' and mostra_hotel:
-        folium.CircleMarker(location=p['coords'], radius=8, color='#DAA520', fill=True, fill_color='#FFD700', fill_opacity=0.9, tooltip=p['nome']).add_to(livello_punti)
-    elif p['tipo'] == 'chiesa' and mostra_chiese:
-        folium.CircleMarker(location=p['coords'], radius=7, color='#8B0000', fill=True, fill_color='#DC143C', fill_opacity=0.8, tooltip=p['nome']).add_to(livello_punti)
-    elif p['tipo'] == 'monumento' and mostra_monumenti:
-        folium.CircleMarker(location=p['coords'], radius=7, color='#00008B', fill=True, fill_color='#1E90FF', fill_opacity=0.8, tooltip=p['nome']).add_to(livello_punti)
+  if p["tipo"] == "hotel" and mostra_hotel:
+    folium.CircleMarker(
+        location=p["coords"],
+        radius=8,
+        color="#DAA520",
+        fill=True,
+        fill_color="#FFD700",
+        fill_opacity=0.9,
+        tooltip=p["nome"],
+    ).add_to(livello_punti)
+  elif p["tipo"] == "chiesa" and mostra_chiese:
+    folium.CircleMarker(
+        location=p["coords"],
+        radius=7,
+        color="#8B0000",
+        fill=True,
+        fill_color="#DC143C",
+        fill_opacity=0.8,
+        tooltip=p["nome"],
+    ).add_to(livello_punti)
+  elif p["tipo"] == "monumento" and mostra_monumenti:
+    folium.CircleMarker(
+        location=p["coords"],
+        radius=7,
+        color="#00008B",
+        fill=True,
+        fill_color="#1E90FF",
+        fill_opacity=0.8,
+        tooltip=p["nome"],
+    ).add_to(livello_punti)
 
 # --- 5. VISUALIZZAZIONE MAPPA DINAMICA ---
 output_mappa = st_folium(
