@@ -3,11 +3,32 @@ import math
 import os
 import urllib.parse
 import urllib.request
-
 import folium
 from folium import plugins
 import streamlit as st
 from streamlit_folium import st_folium
+from branca.element import MacroElement
+from jinja2 import Template
+
+
+class PopupDurata3Sec(MacroElement):
+
+  def __init__(self):
+    super().__init__()
+    self._template = Template("""
+            {% macro script(this, kwargs) %}
+                var map = {{ this._parent.get_name() }};
+                map.on('popupopen', function(e) {
+                    var layer = e.popup;
+                    setTimeout(function() {
+                        map.closePopup(layer);
+                    }, 3000);
+                });
+            {% endmacro %}
+        """)
+
+
+m.add_child(PopupDurata3Sec())
 
 # Configurazione schermo intero
 st.set_page_config(layout="wide")
