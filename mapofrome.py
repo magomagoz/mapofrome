@@ -10,7 +10,6 @@ from streamlit_folium import st_folium
 from branca.element import MacroElement
 from jinja2 import Template
 
-
 class PopupDurata3Sec(MacroElement):
 
   def __init__(self):
@@ -27,8 +26,7 @@ class PopupDurata3Sec(MacroElement):
             {% endmacro %}
         """)
 
-
-  m.add_child(PopupDurata3Sec())
+m.add_child(PopupDurata3Sec())
 
 # Configurazione schermo intero
 st.set_page_config(layout="wide")
@@ -280,6 +278,8 @@ m = folium.Map(
     zoom_start=st.session_state["mappa_zoom"],
     tiles="OpenStreetMap",
 )
+
+m.add_child(PopupDurata3Sec())
 
 plugins.LocateControl(
     position="topleft",
