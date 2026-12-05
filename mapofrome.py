@@ -26,8 +26,6 @@ class PopupDurata3Sec(MacroElement):
             {% endmacro %}
         """)
 
-m.add_child(PopupDurata3Sec())
-
 # Configurazione schermo intero
 st.set_page_config(layout="wide")
 
