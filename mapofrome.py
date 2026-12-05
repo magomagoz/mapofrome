@@ -17,8 +17,8 @@ if os.path.exists("banner.png"):
 
 st.title("🗺️ Mappa di Roma per NCC")
 st.write(
-    "Inserisci un **Indirizzo** o un **Hotel** per centrare la mappa, filtra"
-    " i punti intorno e avvia la navigazione."
+    "Imposta la **Partenza** (indirizzo o hotel), filtra i punti intorno e"
+    " **clicca un punto sulla mappa** per impostare la destinazione."
 )
 
 FILE_GEOJSON = "punti_roma.geojson"
@@ -59,6 +59,7 @@ def carica_geojson(file_path: str, mtime: float) -> list[dict]:
       lon, lat = float(coords[0]), float(coords[1])
       punti.append({
           "nome": str(props["nome"]),
+          "indirizzo": str(props.get("indirizzo", "")).strip(),
           "tipo": str(props["tipo"]).strip().lower(),
           "coords": [lat, lon],
       })
@@ -111,6 +112,16 @@ def geocodifica_indirizzo(query: str) -> tuple[float, float, str] | None:
   return None
 
 
+def imposta_partenza(coords: list[float], etichetta: str, zoom: int = 16) -> None:
+  """Aggiorna il centro della mappa e la partenza attiva per la navigazione."""
+  st.session_state["mappa_centro"] = coords
+  st.session_state["mappa_zoom"] = zoom
+  st.session_state["etichetta_centro"] = etichetta
+  st.session_state["partenza_coords"] = coords
+  st.session_state["partenza_etichetta"] = etichetta
+  st.session_state["destinazione_clicccata"] = None
+
+
 # --- STATO DELLA SESSIONE ---
 if "mappa_centro" not in st.session_state:
   st.session_state["mappa_centro"] = [41.8955, 12.4823]
@@ -118,10 +129,18 @@ if "mappa_zoom" not in st.session_state:
   st.session_state["mappa_zoom"] = 15
 if "etichetta_centro" not in st.session_state:
   st.session_state["etichetta_centro"] = "Centro Roma"
-if "punto_selezionato" not in st.session_state:
-  st.session_state["punto_selezionato"] = None
+if "partenza_coords" not in st.session_state:
+  st.session_state["partenza_coords"] = st.session_state["mappa_centro"]
+if "partenza_etichetta" not in st.session_state:
+  st.session_state["partenza_etichetta"] = st.session_state["etichetta_centro"]
+if "ultimo_hotel_menu" not in st.session_state:
+  st.session_state["ultimo_hotel_menu"] = ""
+if "destinazione_clicccata" not in st.session_state:
+  st.session_state["destinazione_clicccata"] = None
 
-mtime_geojson = os.path.getmtime(FILE_GEOJSON) if os.path.exists(FILE_GEOJSON) else 0.0
+mtime_geojson = (
+    os.path.getmtime(FILE_GEOJSON) if os.path.exists(FILE_GEOJSON) else 0.0
+)
 tutti_punti = carica_geojson(FILE_GEOJSON, mtime_geojson)
 
 if not os.path.exists(FILE_GEOJSON):
@@ -130,7 +149,7 @@ if not os.path.exists(FILE_GEOJSON):
       " cartella principale."
   )
 
-# --- 1. CAMPO INIZIALE: INDIRIZZO O HOTEL ---
+# --- 1. PARTENZA: INDIRIZZO NEL CAMPO O HOTEL DAL MENU ---
 lista_hotel = sorted(
     [p["nome"] for p in tutti_punti if p["tipo"] == "hotel"],
     key=str.lower,
@@ -139,7 +158,7 @@ lista_hotel = sorted(
 col_input, col_btn = st.columns([4, 1])
 with col_input:
   richiesta_centro = st.text_input(
-      "📍 Inserisci un indirizzo o un Hotel per centrare la mappa",
+      "📍 Partenza — Inserisci un indirizzo o un Hotel",
       placeholder="Es. Via del Tritone 95 oppure Hotel de Russie",
   )
 with col_btn:
@@ -149,7 +168,7 @@ with col_btn:
 
 if lista_hotel:
   hotel_rapido = st.selectbox(
-      "Oppure seleziona rapidamente un Hotel dal file JSON:",
+      "🏨 Oppure scegli l'Hotel di partenza dal menu:",
       options=[""] + lista_hotel,
       index=0,
   )
@@ -159,38 +178,37 @@ else:
 if centra_mappa and richiesta_centro.strip():
   hotel_trovato = cerca_hotel_locale(richiesta_centro, tutti_punti)
   if hotel_trovato:
-    st.session_state["mappa_centro"] = hotel_trovato["coords"]
-    st.session_state["mappa_zoom"] = 16
-    st.session_state["etichetta_centro"] = f"Hotel: {hotel_trovato['nome']}"
-    st.session_state["punto_selezionato"] = None
+    st.session_state["ultimo_hotel_menu"] = ""
+    imposta_partenza(
+        hotel_trovato["coords"],
+        f"Hotel: {hotel_trovato['nome']}",
+        zoom=16,
+    )
     st.rerun()
   else:
     with st.spinner("Ricerca coordinate in corso..."):
       geo = geocodifica_indirizzo(richiesta_centro)
     if geo:
       lat, lon, nome_luogo = geo
-      st.session_state["mappa_centro"] = [lat, lon]
-      st.session_state["mappa_zoom"] = 16
-      st.session_state["etichetta_centro"] = nome_luogo
-      st.session_state["punto_selezionato"] = None
+      st.session_state["ultimo_hotel_menu"] = ""
+      imposta_partenza([lat, lon], nome_luogo, zoom=16)
       st.rerun()
     else:
       st.warning(
           "Nessun Hotel o indirizzo trovato. Prova a specificare via, numero"
           " civico o nome dell'hotel."
       )
-elif hotel_rapido and (
-    not centra_mappa or not richiesta_centro.strip()
-):
-  hotel_sel = cerca_hotel_locale(hotel_rapido, tutti_punti)
-  if hotel_sel and st.session_state.get("etichetta_centro") != (
-      f"Hotel: {hotel_sel['nome']}"
-  ):
-    st.session_state["mappa_centro"] = hotel_sel["coords"]
-    st.session_state["mappa_zoom"] = 16
-    st.session_state["etichetta_centro"] = f"Hotel: {hotel_sel['nome']}"
-    st.session_state["punto_selezionato"] = None
-    st.rerun()
+elif hotel_rapido != st.session_state["ultimo_hotel_menu"]:
+  st.session_state["ultimo_hotel_menu"] = hotel_rapido
+  if hotel_rapido:
+    hotel_sel = cerca_hotel_locale(hotel_rapido, tutti_punti)
+    if hotel_sel:
+      imposta_partenza(
+          hotel_sel["coords"],
+          f"Hotel: {hotel_sel['nome']}",
+          zoom=16,
+      )
+      st.rerun()
 
 st.divider()
 
@@ -205,15 +223,15 @@ with col_t3:
 with col_raggio:
   raggio_km = st.slider(
       "Raggio di ricerca (km)",
-      min_value=0.0,
+      min_value=0.3,
       max_value=5.0,
-      value=1.0,
+      value=1.5,
       step=0.1,
   )
 
-st.caption(f"📌 Punto centrale attivo: **{st.session_state['etichetta_centro']}**")
+st.caption(f"📌 Partenza attiva: **{st.session_state['partenza_etichetta']}**")
 
-# Filtra i punti attivi intorno al centro scelto
+# Filtra i punti attivi intorno al punto scelto
 centro_lat, centro_lon = st.session_state["mappa_centro"]
 tipi_attivi = set()
 if mostra_chiese:
@@ -249,11 +267,11 @@ plugins.LocateControl(
     strings={"title": "Centra sulla mia posizione GPS", "popup": "Ti trovi qui!"},
 ).add_to(m)
 
-# Marker centrale (Hotel o Indirizzo scelto)
+# Marker partenza (Hotel o Indirizzo scelto)
 folium.Marker(
-    location=st.session_state["mappa_centro"],
-    popup=st.session_state["etichetta_centro"],
-    tooltip=f"Centro: {st.session_state['etichetta_centro']}",
+    location=st.session_state["partenza_coords"],
+    popup=f"Partenza: {st.session_state['partenza_etichetta']}",
+    tooltip=f"Partenza: {st.session_state['partenza_etichetta']}",
     icon=folium.Icon(color="black", icon="star", prefix="fa"),
 ).add_to(m)
 
@@ -277,8 +295,9 @@ for p in punti_intorno:
   else:  # ristorante
     colore_bordo, colore_riemp = "#1E6B34", "#2ECC71"
 
+  dettaglio_ind = f" — {p['indirizzo']}" if p.get("indirizzo") else ""
   etichetta_tooltip = (
-      f"{p['nome']} ({p['tipo'].capitalize()} - {p['distanza_km']:.2f} km)"
+      f"{p['nome']}{dettaglio_ind} ({p['tipo'].capitalize()} - {p['distanza_km']:.2f} km)"
   )
   folium.CircleMarker(
       location=p["coords"],
@@ -300,69 +319,76 @@ output_mappa = st_folium(
     returned_objects=["last_object_clicked"],
 )
 
-# Se l'utente clicca un marker sulla mappa, aggiorna il punto selezionato
+# Aggiorna la destinazione quando l'utente clicca un marker o un punto sulla mappa
 if output_mappa and output_mappa.get("last_object_clicked"):
   clicked = output_mappa["last_object_clicked"]
   c_lat, c_lon = clicked.get("lat"), clicked.get("lng")
-  if c_lat is not None and c_lon is not None and punti_intorno:
-    piu_vicino = min(
-        punti_intorno,
-        key=lambda item: distanza_km(
-            c_lat, c_lon, item["coords"][0], item["coords"][1]
-        ),
-    )
-    if (
-        distanza_km(
-            c_lat, c_lon, piu_vicino["coords"][0], piu_vicino["coords"][1]
-        )
-        < 0.05
-    ):
-      st.session_state["punto_selezionato"] = piu_vicino["nome"]
+  if c_lat is not None and c_lon is not None:
+    nuova_dest = None
+    if punti_intorno:
+      piu_vicino = min(
+          punti_intorno,
+          key=lambda item: distanza_km(
+              c_lat, c_lon, item["coords"][0], item["coords"][1]
+          ),
+      )
+      if (
+          distanza_km(
+              c_lat, c_lon, piu_vicino["coords"][0], piu_vicino["coords"][1]
+          )
+          < 0.05
+      ):
+        nuova_dest = {
+            "nome": piu_vicino["nome"],
+            "tipo": piu_vicino["tipo"],
+            "indirizzo": piu_vicino.get("indirizzo", ""),
+            "coords": piu_vicino["coords"],
+        }
 
-# --- 4. SELEZIONE PUNTO E PULSANTI GOOGLE MAPS / WAZE ---
+    if nuova_dest is None:
+      nuova_dest = {
+          "nome": "Punto cliccato sulla mappa",
+          "tipo": "mappa",
+          "indirizzo": "",
+          "coords": [float(c_lat), float(c_lon)],
+      }
+
+    if st.session_state.get("destinazione_clicccata") != nuova_dest:
+      st.session_state["destinazione_clicccata"] = nuova_dest
+      st.rerun()
+
+# --- 4. PULSANTI GOOGLE MAPS / WAZE PER IL PUNTO CLICCATO ---
 st.divider()
-st.subheader("🧭 Navigazione verso il punto scelto")
+st.subheader("🧭 Navigazione")
 
-if not punti_intorno:
+dest_info = st.session_state.get("destinazione_clicccata")
+orig_lat, orig_lon = st.session_state["partenza_coords"]
+
+st.write(
+    f"**Partenza:** {st.session_state['partenza_etichetta']} "
+    f"(`{orig_lat:.5f}, {orig_lon:.5f}`)"
+)
+
+if not dest_info:
   st.info(
-      "Nessun punto trovato con i toggle attivi in questo raggio. Attiva un"
-      " toggle o aumenta il raggio di ricerca."
+      "Clicca un marker o un punto sulla mappa per impostare la destinazione"
+      " e attivare i pulsanti Google Maps e Waze."
   )
 else:
-  opzioni_nomi = [p["nome"] for p in punti_intorno]
-  indice_default = 0
-  if st.session_state.get("punto_selezionato") in opzioni_nomi:
-    indice_default = opzioni_nomi.index(st.session_state["punto_selezionato"])
-
-  def _formatta_punto(nome_punto: str) -> str:
-    elemento = next(item for item in punti_intorno if item["nome"] == nome_punto)
-    return (
-        f"{elemento['nome']} — {elemento['tipo'].capitalize()}"
-        f" ({elemento['distanza_km']:.2f} km)"
-    )
-
-  punto_scelto_nome = st.selectbox(
-      "Seleziona un punto (oppure clicca un marker sulla mappa):",
-      options=opzioni_nomi,
-      index=indice_default,
-      format_func=_formatta_punto,
-  )
-  st.session_state["punto_selezionato"] = punto_scelto_nome
-
-  punto_attivo = next(
-      item for item in punti_intorno if item["nome"] == punto_scelto_nome
-  )
-  dest_lat, dest_lon = punto_attivo["coords"]
-
-  url_google_maps = (
-      f"https://www.google.com/maps/dir/?api=1&destination={dest_lat},{dest_lon}"
-  )
-  url_waze = f"https://waze.com/ul?ll={dest_lat},{dest_lon}&navigate=yes"
-
+  dest_lat, dest_lon = dest_info["coords"]
+  extra_ind = f" ({dest_info['indirizzo']})" if dest_info.get("indirizzo") else ""
   st.write(
-      f"**Destinazione selezionata:** {punto_attivo['nome']} "
+      f"**Destinazione (clic su mappa):** {dest_info['nome']}{extra_ind} "
       f"(`{dest_lat:.5f}, {dest_lon:.5f}`)"
   )
+
+  url_google_maps = (
+      "https://www.google.com/maps/dir/?api=1"
+      f"&origin={orig_lat},{orig_lon}"
+      f"&destination={dest_lat},{dest_lon}"
+      "&travelmode=driving"
+  )
+  url_waze = f"https://waze.com/ul?ll={dest_lat},{dest_lon}&navigate=yes"
 
   col_gmaps, col_waze = st.columns(2)
   with col_gmaps:
