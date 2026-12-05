@@ -38,12 +38,17 @@ def distanza_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
 
 
 @st.cache_data
-def carica_geojson(file_path: str) -> list[dict]:
+def carica_geojson(file_path: str, mtime: float) -> list[dict]:
   """Carica tutti i punti validi dal file GeoJSON locale."""
+  _ = mtime
   if not os.path.exists(file_path):
     return []
-  with open(file_path, "r", encoding="utf-8") as f:
-    data = json.load(f)
+  try:
+    with open(file_path, "r", encoding="utf-8") as f:
+      data = json.load(f)
+  except json.JSONDecodeError as e:
+    st.error(f"Errore di sintassi JSON in `{file_path}`: {e}")
+    return []
 
   punti = []
   for feature in data.get("features", []):
@@ -116,7 +121,9 @@ if "etichetta_centro" not in st.session_state:
 if "punto_selezionato" not in st.session_state:
   st.session_state["punto_selezionato"] = None
 
-tutti_punti = carica_geojson(FILE_GEOJSON)
+mtime_geojson = os.path.getmtime(FILE_GEOJSON) if os.path.exists(FILE_GEOJSON) else 0.0
+tutti_punti = carica_geojson(FILE_GEOJSON, mtime_geojson)
+
 if not os.path.exists(FILE_GEOJSON):
   st.error(
       f"File `{FILE_GEOJSON}` non trovato su GitHub! Controlla che sia nella"
