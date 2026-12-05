@@ -2,189 +2,22 @@
   "type": "FeatureCollection",
   "features": [
 
-
-    #{"type": "Feature", "properties": {"nome": "Ristorante","tipo": "ristorante"}, "geometry": {"type": "Point","coordinates": [12.4862, 41.9031]},}
-
-
-    {
-    "type": "Feature",
-    "geometry": {
-      "type": "Point",
-      "coordinates": [12.47876175, 41.87886871]
-    },
-    "properties": {
-      "nome": "Perilli (Via Marmorata, 39)",
-      "tipo": "ristorante"
-    }
-  },
-  {
-    "type": "Feature",
-    "geometry": {
-      "type": "Point",
-      "coordinates": [12.4675, 41.9082]
-    },
-    "properties": {
-      "nome": "Osteria del Fusaro / Faruso (Via dei Gracchi, 5)",
-      "tipo": "ristorante"
-    }
-  },
-  {
-    "type": "Feature",
-    "geometry": {
-      "type": "Point",
-      "coordinates": [12.5055, 41.8942]
-    },
-    "properties": {
-      "nome": "Trattoria da Danilo (Via Petrarca, 13)",
-      "tipo": "ristorante"
-    }
-  },
-  {
-    "type": "Feature",
-    "geometry": {
-      "type": "Point",
-      "coordinates": [12.50224994, 41.89377596]
-    },
-    "properties": {
-      "nome": "Antica Roma / Vecchia Roma (Via Ferruccio, 12/B)",
-      "tipo": "ristorante"
-    }
-  },
-  {
-    "type": "Feature",
-    "geometry": {
-      "type": "Point",
-      "coordinates": [12.4782, 41.8902]
-    },
-    "properties": {
-      "nome": "Sora Lella (Via di Ponte Quattro Capi, 16 - Isola Tiberina)",
-      "tipo": "ristorante"
-    }
-  },
-  {
-    "type": "Feature",
-    "geometry": {
-      "type": "Point",
-      "coordinates": [12.4765, 41.8812]
-    },
-    "properties": {
-      "nome": "Felice a Testaccio (Via Mastro Giorgio, 29)",
-      "tipo": "ristorante"
-    }
-  },
-  {
-    "type": "Feature",
-    "geometry": {
-      "type": "Point",
-      "coordinates": [12.47353492, 41.87951193]
-    },
-    "properties": {
-      "nome": "Augustarello a Testaccio (Via Giovanni Branca, 98)",
-      "tipo": "ristorante"
-    }
-  },
-  {
-    "type": "Feature",
-    "geometry": {
-      "type": "Point",
-      "coordinates": [12.4748, 41.8772]
-    },
-    "properties": {
-      "nome": "Pizzeria da Remo (Piazza di Santa Maria Liberatrice, 44)",
-      "tipo": "ristorante"
-    }
-  },
-  {
-    "type": "Feature",
-    "geometry": {
-      "type": "Point",
-      "coordinates": [12.4775, 41.8924]
-    },
-    "properties": {
-      "nome": "Nonna Betta (Via del Portico d'Ottavia, 16)",
-      "tipo": "ristorante"
-    }
-  },
-  {
-    "type": "Feature",
-    "geometry": {
-      "type": "Point",
-      "coordinates": [12.4662, 41.9128]
-    },
-    "properties": {
-      "nome": "Il Ciociaro (Via Barletta, 21)",
-      "tipo": "ristorante"
-    }
-  },
-  {
-    "type": "Feature",
-    "geometry": {
-      "type": "Point",
-      "coordinates": [12.4712, 41.8978]
-    },
-    "properties": {
-      "nome": "Assunta Madre (Via Giulia, 14)",
-      "tipo": "ristorante"
-    }
-  },
-  {
-    "type": "Feature",
-    "geometry": {
-      "type": "Point",
-      "coordinates": [12.4685, 41.8895]
-    },
-    "properties": {
-      "nome": "Antica Pesa (Via Garibaldi, 18)",
-      "tipo": "ristorante"
-    }
-  },
-  {
-    "type": "Feature",
-    "geometry": {
-      "type": "Point",
-      "coordinates": [12.4918, 41.9212]
-    },
-    "properties": {
-      "nome": "Pescheria Rossini (Piazza Ungheria)",
-      "tipo": "ristorante"
-    }
-  },
-  {
-    "type": "Feature",
-    "geometry": {
-      "type": "Point",
-      "coordinates": [12.4635, 41.8842]
-    },
-    "properties": {
-      "nome": "Il Focolare (Via Gabriele Rossetti, 40 - Gianicolo/Monteverde)",
-      "tipo": "ristorante"
-    }
-  },
-  {
-    "type": "Feature",
-    "geometry": {
-      "type": "Point",
-      "coordinates": [12.4952, 41.8898]
-    },
-    "properties": {
-      "nome": "Pizzeria Li Rioni (Via dei Santi Quattro, 24)",
-      "tipo": "ristorante"
-    }
-  },
-  {
-    "type": "Feature",
-    "geometry": {
-      "type": "Point",
-      "coordinates": [12.5015, 41.8915]
-    },
-    "properties": {
-      "nome": "Pizzeria Galilei (Via Galilei, 12)",
-      "tipo": "ristorante"
-    }
-  }
-
-
-
+    {"type": "Feature", "properties": {"nome": "Perilli", "indirizzo": "Via Marmorata, 39", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.47876, 41.87887]}},
+    {"type": "Feature", "properties": {"nome": "Osteria del Fusaro", "indirizzo": "Via dei Gracchi, 5", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.46750, 41.90820]}},
+    {"type": "Feature", "properties": {"nome": "Trattoria da Danilo", "indirizzo": "Via Petrarca, 13", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.50550, 41.89420]}},
+    {"type": "Feature", "properties": {"nome": "Antica Roma", "indirizzo": "Via Ferruccio, 12/B", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.50225, 41.89378]}},
+    {"type": "Feature", "properties": {"nome": "Sora Lella", "indirizzo": "Via di Ponte Quattro Capi, 16", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.47820, 41.89020]}},
+    {"type": "Feature", "properties": {"nome": "Felice a Testaccio", "indirizzo": "Via Mastro Giorgio, 29", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.47650, 41.88120]}},
+    {"type": "Feature", "properties": {"nome": "Augustarello a Testaccio", "indirizzo": "Via Giovanni Branca, 98", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.47353, 41.87951]}},
+    {"type": "Feature", "properties": {"nome": "Pizzeria da Remo", "indirizzo": "Piazza di Santa Maria Liberatrice, 44", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.47480, 41.87720]}},
+    {"type": "Feature", "properties": {"nome": "Nonna Betta", "indirizzo": "Via del Portico d'Ottavia, 16", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.47750, 41.89240]}},
+    {"type": "Feature", "properties": {"nome": "Il Ciociaro", "indirizzo": "Via Barletta, 21", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.46620, 41.91280]}},
+    {"type": "Feature", "properties": {"nome": "Assunta Madre", "indirizzo": "Via Giulia, 14", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.47120, 41.89780]}},
+    {"type": "Feature", "properties": {"nome": "Antica Pesa", "indirizzo": "Via Garibaldi, 18", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.46850, 41.88950]}},
+    {"type": "Feature", "properties": {"nome": "Pescheria Rossini", "indirizzo": "Viale Gioacchino Rossini, 48", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.49180, 41.92120]}},
+    {"type": "Feature", "properties": {"nome": "Il Focolare", "indirizzo": "Via Gabriele Rossetti, 40", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.46350, 41.88420]}},
+    {"type": "Feature", "properties": {"nome": "Pizzeria Li Rioni", "indirizzo": "Via dei Santi Quattro, 24", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.49520, 41.88980]}},
+    {"type": "Feature", "properties": {"nome": "Pizzeria Galilei", "indirizzo": "Via Galilei, 12", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.50150, 41.89150]}}
 
     {"type": "Feature", "properties": {"nome": "Hotel de Russie (5★)", "tipo": "hotel"}, "geometry": {"type": "Point", "coordinates": [12.4764, 41.9101]}},
     {"type": "Feature", "properties": {"nome": "The St. Regis Rome (5★)", "tipo": "hotel"}, "geometry": {"type": "Point", "coordinates": [12.4944, 41.9032]}},
