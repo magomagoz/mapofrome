@@ -17,7 +17,7 @@
     {"type": "Feature", "properties": {"nome": "Pescheria Rossini", "indirizzo": "Viale Gioacchino Rossini, 48", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.49180, 41.92120]}},
     {"type": "Feature", "properties": {"nome": "Il Focolare", "indirizzo": "Via Gabriele Rossetti, 40", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.46350, 41.88420]}},
     {"type": "Feature", "properties": {"nome": "Pizzeria Li Rioni", "indirizzo": "Via dei Santi Quattro, 24", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.49520, 41.88980]}},
-    {"type": "Feature", "properties": {"nome": "Pizzeria Galilei", "indirizzo": "Via Galilei, 12", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.50150, 41.89150]}}
+    {"type": "Feature", "properties": {"nome": "Pizzeria Galilei", "indirizzo": "Via Galilei, 12", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.50150, 41.89150]}},
 
     {"type": "Feature", "properties": {"nome": "Hotel de Russie (5★)", "tipo": "hotel"}, "geometry": {"type": "Point", "coordinates": [12.4764, 41.9101]}},
     {"type": "Feature", "properties": {"nome": "The St. Regis Rome (5★)", "tipo": "hotel"}, "geometry": {"type": "Point", "coordinates": [12.4944, 41.9032]}},
