@@ -325,7 +325,7 @@ for p in punti_intorno:
       fill=True,
       fill_color=colore_riemp,
       fill_opacity=0.85,
-      tooltip=etichetta_tooltip,
+      #tooltip=etichetta_tooltip,
       popup=etichetta_tooltip,
   ).add_to(livello_punti)
 
