@@ -384,7 +384,6 @@ else:
 
   url_google_maps = (
       "https://www.google.com/maps/dir/?api=1"
-      f"&origin={orig_lat},{orig_lon}"
       f"&destination={dest_lat},{dest_lon}"
       "&travelmode=driving"
   )
