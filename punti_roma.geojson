@@ -3,7 +3,7 @@
   "features": [
 
     {"type": "Feature", "properties": {"nome": "Perilli", "indirizzo": "Via Marmorata, 39", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.47876, 41.87887]}},
-    {"type": "Feature", "properties": {"nome": "Osteria del Fusaro", "indirizzo": "Via dei Gracchi, 5", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.46750, 41.90820]}},
+    {"type": "Feature", "properties": {"nome": "Osteria Faruso", "indirizzo": "Via dei Gracchi, 5", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.46750, 41.90820]}},
     {"type": "Feature", "properties": {"nome": "Trattoria da Danilo", "indirizzo": "Via Petrarca, 13", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.50550, 41.89420]}},
     {"type": "Feature", "properties": {"nome": "Antica Roma", "indirizzo": "Via Ferruccio, 12/B", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.50225, 41.89378]}},
     {"type": "Feature", "properties": {"nome": "Sora Lella", "indirizzo": "Via di Ponte Quattro Capi, 16", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.47820, 41.89020]}},
