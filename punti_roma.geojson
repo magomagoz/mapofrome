@@ -244,6 +244,13 @@
     {"type": "Feature", "properties": {"nome": "Ponte Sisto", "tipo": "monumento"}, "geometry": {"type": "Point", "coordinates": [12.4705, 41.8922]}},
     {"type": "Feature", "properties": {"nome": "Largo di Torre Argentina", "tipo": "monumento"}, "geometry": {"type": "Point", "coordinates": [12.4768, 41.8955]}},
     {"type": "Feature", "properties": {"nome": "Tempio di Portuno", "tipo": "monumento"}, "geometry": {"type": "Point", "coordinates": [12.4807, 41.8893]}},
-    {"type": "Feature", "properties": {"nome": "Tempio di Ercole Vincitore", "tipo": "monumento"}, "geometry": {"type": "Point", "coordinates": [12.4807, 41.8887]}}
+    {"type": "Feature", "properties": {"nome": "Tempio di Ercole Vincitore", "tipo": "monumento"}, "geometry": {"type": "Point", "coordinates": [12.4807, 41.8887]}},
+    {"type": "Feature", "properties": {"nome": "Fontana del Tritone", "indirizzo": "Piazza Barberini", "tipo": "monumento"}, "geometry": {"type": "Point", "coordinates": [12.488431, 41.903868]}},
+    {"type": "Feature", "properties": {"nome": "Palazzo di Giustizia", "indirizzo": "Piazza Cavour", "tipo": "monumento"}, "geometry": {"type": "Point", "coordinates": [12.4707, 41.9035]}},
+    {"type": "Feature", "properties": {"nome": "Musei Vaticani", "indirizzo": "Viale Vaticano, 6", "tipo": "monumento"}, "geometry": {"type": "Point", "coordinates": [12.4544, 41.9064]}},
+    {"type": "Feature", "properties": {"nome": "Camera dei Deputati (Palazzo Montecitorio)", "indirizzo": "Piazza di Monte Citorio", "tipo": "monumento"}, "geometry": {"type": "Point", "coordinates": [12.47865, 41.90106]}},
+    {"type": "Feature", "properties": {"nome": "Palazzo Chigi", "indirizzo": "Piazza Colonna, 370", "tipo": "monumento"}, "geometry": {"type": "Point", "coordinates": [12.47977, 41.90124]}},
+    {"type": "Feature", "properties": {"nome": "Senato della Repubblica (Palazzo Madama)", "indirizzo": "Piazza Madama", "tipo": "monumento"}, "geometry": {"type": "Point", "coordinates": [12.4737, 41.8990]}}
+
   ]
 }
