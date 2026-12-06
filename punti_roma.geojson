@@ -28,6 +28,9 @@
     {"type": "Feature", "properties": {"nome": "Ristorante Pierluigi", "indirizzo": "Piazza de' Ricci, 144", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.468679, 41.896791]}},
     {"type": "Feature", "properties": {"nome": "Osteria da Fortunata", "indirizzo": "Via dei Baullari, 113", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.4715881, 41.89553291]}},
     {"type": "Feature", "properties": {"nome": "Pizzeria dall'Amicone", "indirizzo": "Via Tor de' Schiavi, 117", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.56343686, 41.8808848]}},
+    {"type": "Feature", "properties": {"nome": "Frezza Cucina de Coccio", "indirizzo": "Via Frezza, 15", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.4789, 41.9061]}},
+    {"type": "Feature", "properties": {"nome": "Gino Sorbillo Lievito Madre al Mare", "indirizzo": "Lungotevere Marzio, 11", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.4748, 41.9016]}}
+    {"type": "Feature", "properties": {"nome": "Gino Sorbillo - Piazza Augusto Imperatore", "indirizzo": "Piazza Augusto Imperatore, 46", "tipo": "ristorante"}, "geometry": {"type": "Point", "coordinates": [12.4765, 41.9062]}},
 
     {"type": "Feature", "properties": {"nome": "Hotel de Russie (5★)", "tipo": "hotel"}, "geometry": {"type": "Point", "coordinates": [12.4764, 41.9101]}},
     {"type": "Feature", "properties": {"nome": "The St. Regis Rome (5★)", "tipo": "hotel"}, "geometry": {"type": "Point", "coordinates": [12.4944, 41.9032]}},
